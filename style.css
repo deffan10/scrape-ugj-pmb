@@ -1,15 +1,15 @@
 /* ==========================================================================
    PMB UGJ - Modern Design System (Vanilla CSS)
-   Colors: Forest Green (#006233) & Golden Yellow (#F7C223)
+   Colors: Slate Blue (#3479bc) & Golden Yellow (#F7C223)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Color Palette */
-  --primary: #006233;
-  --primary-hover: #004d28;
-  --primary-light: #e6f6ed;
+  --primary: #3479bc;
+  --primary-hover: #265d95;
+  --primary-light: #f0f5fa;
   --secondary: #F7C223;
   --secondary-hover: #dfac18;
   --secondary-light: #fef8e3;
@@ -22,10 +22,10 @@
   --border: #e2e8f0;
   
   /* Gradients */
-  --grad-primary: linear-gradient(135deg, #006233 0%, #004d28 100%);
+  --grad-primary: linear-gradient(135deg, #3479bc 0%, #235b94 100%);
   --grad-gold: linear-gradient(135deg, #F7C223 0%, #dfac18 100%);
   --grad-light: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-  --grad-hero: radial-gradient(circle at 10% 20%, rgba(230, 246, 237, 0.4) 0%, rgba(255, 255, 255, 1) 90%);
+  --grad-hero: radial-gradient(circle at 10% 20%, rgba(52, 121, 188, 0.08) 0%, rgba(255, 255, 255, 1) 90%);
 
   /* Transitions */
   --transition-fast: 0.2s ease;
@@ -387,7 +387,7 @@ ul {
 
 .hero-content h1 span {
   color: var(--primary);
-  background: linear-gradient(135deg, var(--primary) 0%, #008244 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #235b94 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
