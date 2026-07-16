@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akreditasi Program Studi - PMB UGJ</title>
+  <meta name="description" content="Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon.">
+  <link rel="icon" type="image/png" href="assets/logo-ugj.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body id="page-akreditasi">
+
+  <div id="app" v-cloak>
+    <!-- Header / Navigation -->
+    <header class="header">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo-link" style="display: flex; align-items: center; gap: 0.5rem;">
+          <img src="assets/logo-ugj.png" alt="UGJ Logo" class="logo-img">
+          <span style="font-size: 1.25rem; color: var(--border); font-weight: 300; margin: 0 0.25rem;">|</span>
+          <span class="logo-text" style="font-size: 1.1rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Outfit';">PMB</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="nav-menu" :class="{ open: isMobileMenuOpen }">
+          <div class="nav-item">
+            <a href="index.html" class="nav-link">Beranda</a>
+          </div>
+          
+          <!-- Dropdown: Tentang UGJ -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 1 }" @click="toggleDropdown(1)">
+            <a href="javascript:void(0)" class="nav-link">
+              Tentang UGJ <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="akreditasi.html" class="dropdown-link">Akreditasi Prodi</a></li>
+              <li><a href="program-s1.html" class="dropdown-link">Program Sarjana (S1)</a></li>
+              <li><a href="program-s2.html" class="dropdown-link">Sekolah Pascasarjana (S2)</a></li>
+              <li><a href="https://rpl.ugj.ac.id" target="_blank" class="dropdown-link">RPL <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="https://international.ugj.ac.id/" target="_blank" class="dropdown-link">Program Internasional <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="fasilitas.html" class="dropdown-link">Fasilitas Kampus</a></li>
+            </ul>
+          </div>
+          
+          <!-- Dropdown: Informasi -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 2 }" @click="toggleDropdown(2)">
+            <a href="javascript:void(0)" class="nav-link">
+              Informasi <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="informasi-umum.html" class="dropdown-link">Informasi Umum</a></li>
+              <li><a href="ods.html" class="dropdown-link">Layanan ODS</a></li>
+              <li><a href="alur-pendaftaran.html" class="dropdown-link">Alur Pendaftaran</a></li>
+              <li><a href="beasiswa.html" class="dropdown-link">Program Beasiswa</a></li>
+              <li><a href="waspada-penipuan.html" class="dropdown-link">Waspada Penipuan</a></li>
+              <li><a href="faq.html" class="dropdown-link">FAQ</a></li>
+            </ul>
+          </div>
+          
+          <div class="nav-item">
+            <a href="beasiswa.html" class="nav-link">Beasiswa</a>
+          </div>
+          <div class="nav-item">
+            <a href="kontak.html" class="nav-link">Kontak</a>
+          </div>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="header-cta">
+          <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary">
+            Pendaftaran <i class="fa-solid fa-user-plus"></i>
+          </a>
+        </div>
+
+        <!-- Hamburger Icon -->
+        <button class="hamburger" :class="{ open: isMobileMenuOpen }" @click="toggleMobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Akreditasi Program Studi</h2>
+          <p>Universitas Swadaya Gunung Jati Terakreditasi <strong>UNGGUL</strong> berdasarkan Surat Keputusan BAN-PT Nomor 2295/SK/BAN-PT/Ak/PT/V/2025.</p>
+        </div>
+
+        <!-- S1 Accreditation Table -->
+        <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;">Program Sarjana (S1)</h3>
+        <div style="overflow-x: auto; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-md); margin-bottom: 3rem;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background-color: var(--primary); color: var(--white);">
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Fakultas</th>
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Program Studi</th>
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Nomor SK BAN-PT</th>
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Akreditasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Hukum -->
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Fakultas Hukum</td>
+                <td style="padding: 1rem 1.5rem;">Ilmu Hukum</td>
+                <td style="padding: 1rem 1.5rem;">4231/SK/BAN-PT/Ak.KP/S/V/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <!-- Ekonomi -->
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td rowspan="4" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Ekonomi & Bisnis</td>
+                <td style="padding: 1rem 1.5rem;">Manajemen</td>
+                <td style="padding: 1rem 1.5rem;">1351/DE/A.5/AR.10/VII/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Akuntansi</td>
+                <td style="padding: 1rem 1.5rem;">663/DE/A.5/AR.10/VIII/2023</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Entrepreneurship</td>
+                <td style="padding: 1rem 1.5rem;">640/DE/A.5/AR.11/IV/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Bisnis Digital</td>
+                <td style="padding: 1rem 1.5rem;">878/DE/A.5/AR.11/II/2026</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <!-- FPS -->
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td rowspan="6" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Pendidikan & Sains</td>
+                <td style="padding: 1rem 1.5rem;">Pend. Bahasa & Sastra Indonesia</td>
+                <td style="padding: 1rem 1.5rem;">299/SK/LAMDIK/Ak/S/II/2026</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Pend. Bahasa Inggris</td>
+                <td style="padding: 1rem 1.5rem;">615/SK/LAMDIK/AK/S/VI/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Pend. Ekonomi</td>
+                <td style="padding: 1rem 1.5rem;">1713/SK/LAMDIK/Ak/S/IX/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Pend. Matematika</td>
+                <td style="padding: 1rem 1.5rem;">576/SK/LAMDIK/AK/S/V/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Pend. Guru Sekolah Dasar (PGSD)</td>
+                <td style="padding: 1rem 1.5rem;">813/SK/LAMDIK/AK/S/VIII/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Profesi Guru (PPG)</td>
+                <td style="padding: 1rem 1.5rem;">4144/SK/BAN-PT/Ak-PNB/PP/X/2023</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">B</span></td>
+              </tr>
+              <!-- Fisip -->
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td rowspan="3" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Ilmu Sosial & Politik</td>
+                <td style="padding: 1rem 1.5rem;">Administrasi Publik</td>
+                <td style="padding: 1rem 1.5rem;">6544/SK/BAN-PT/Ak.KP/S/XI/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Ilmu Komunikasi</td>
+                <td style="padding: 1rem 1.5rem;">8442/SK/BAN-PT/Ak.KP/S/XII/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Desain Komunikasi Visual (DKV)</td>
+                <td style="padding: 1rem 1.5rem;">6926/SK/BAN-PT/Ak.P/S/XI/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <!-- Pertanian -->
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td rowspan="2" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Pertanian</td>
+                <td style="padding: 1rem 1.5rem;">Agroteknologi</td>
+                <td style="padding: 1rem 1.5rem;">7902/SK/BAN-PT/PEPA-Ppj/S/X/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Agribisnis</td>
+                <td style="padding: 1rem 1.5rem;">7460/SK/BAN-PT/Ak.Ppj/S/IX/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <!-- Teknik -->
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td rowspan="4" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Teknik</td>
+                <td style="padding: 1rem 1.5rem;">Teknik Sipil</td>
+                <td style="padding: 1rem 1.5rem;">0120/SK/LAM Teknik/AS/IV/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Teknik Elektro</td>
+                <td style="padding: 1rem 1.5rem;">4143/SK/BAN-PT/Ak-PNB/S/X/2023</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Perencanaan Wilayah & Kota</td>
+                <td style="padding: 1rem 1.5rem;">372/SK/BAN-PT/Ak/S/II/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem;">Informatika</td>
+                <td style="padding: 1rem 1.5rem;">062/SK/LAM-INFOKOM/Ak.Min/S/V/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <!-- Kedokteran -->
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td rowspan="2" style="padding: 1rem 1.5rem; font-weight: 600; vertical-align: top;">Fakultas Kedokteran</td>
+                <td style="padding: 1rem 1.5rem;">Kedokteran</td>
+                <td style="padding: 1rem 1.5rem;">0928/LAM-PTKes/Akr/Sar/X/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem;">Profesi Dokter</td>
+                <td style="padding: 1rem 1.5rem;">0929/LAM-PTKes/Akr/Pro/X/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- S2 Accreditation Table -->
+        <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;">Program Pascasarjana (S2 & S3)</h3>
+        <div style="overflow-x: auto; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background-color: var(--primary); color: var(--white);">
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Program Studi</th>
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Nomor SK BAN-PT</th>
+                <th style="padding: 1rem 1.5rem; font-family: 'Outfit';">Akreditasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Agronomi</td>
+                <td style="padding: 1rem 1.5rem;">8634/SK/BAN-PT/Ak.Ppj/M/XII/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">B</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Administrasi Publik</td>
+                <td style="padding: 1rem 1.5rem;">3694248/AK.03.01/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">A</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Hukum</td>
+                <td style="padding: 1rem 1.5rem;">8428/SK/BAN-PT/Ak.KP/M/XII/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Pendidikan Bahasa Indonesia</td>
+                <td style="padding: 1rem 1.5rem;">2499/SK/LAMDIK/Ak/M/XII/2025</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-primary">Unggul</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Manajemen</td>
+                <td style="padding: 1rem 1.5rem;">1279/DE/A.5/AR.10/VI/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Pendidikan Matematika</td>
+                <td style="padding: 1rem 1.5rem;">421/SK/LAMDIK/Ak-PB/M/IV/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge badge-secondary">Baik Sekali</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Akuntansi</td>
+                <td style="padding: 1rem 1.5rem;">418/DE/A.5/AR.11/VII/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background-color: var(--bg);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Magister Ilmu Komunikasi</td>
+                <td style="padding: 1rem 1.5rem;">014/AK.03.02/2026</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem 1.5rem; font-weight: 600;">Doktor Hukum (S3)</td>
+                <td style="padding: 1rem 1.5rem;">1037/SK/BAN-PT/Ak.P/D/III/2024</td>
+                <td style="padding: 1rem 1.5rem;"><span class="badge" style="background-color:#e2e8f0; color:#334155;">Baik</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <h3>PMB UGJ</h3>
+          <p>
+            Portal Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon. Terakreditasi Unggul, membimbing mahasiswa menuju masa depan cemerlang.
+          </p>
+          <div class="social-links">
+            <a href="https://www.tiktok.com/@pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://www.instagram.com/pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Lokasi Kampus</h4>
+          <ul class="kampus-list">
+            <li class="kampus-item">
+              <a href="https://www.google.com/maps/place/Universitas+Swadaya+Gunung+Jati+(UGJ)" target="_blank">
+                <span>Kampus I (Utama)</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/Tc9mUY11dqJrRgTD8" target="_blank">
+                <span>Kampus II</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/kkEi7BNpS7Xpcx8z7" target="_blank">
+                <span>Kampus III</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/NNXtgsGQzN5T3x9Z8" target="_blank">
+                <span>Kampus IV</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Hubungi Kami</h4>
+          <p>
+            <span class="label">Alamat:</span><br>
+            Kantor PMB Gedung Rektorat Lt. 1 Kampus Utama UGJ, Jl. Pemuda No. 32, Cirebon, Jawa Barat 45132.
+          </p>
+          <div class="footer-contact-actions">
+            <a href="https://wa.me/6287820090101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center I (WhatsApp)
+            </a>
+            <a href="https://wa.me/628112180101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center II (WhatsApp)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Hak Cipta 2026 - Biro Pemasaran dan Promosi Universitas Swadaya Gunung Jati. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

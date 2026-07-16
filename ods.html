@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan One Day Service - PMB UGJ</title>
+  <meta name="description" content="Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon.">
+  <link rel="icon" type="image/png" href="assets/logo-ugj.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body id="page-ods">
+
+  <div id="app" v-cloak>
+    <!-- Header / Navigation -->
+    <header class="header">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo-link" style="display: flex; align-items: center; gap: 0.5rem;">
+          <img src="assets/logo-ugj.png" alt="UGJ Logo" class="logo-img">
+          <span style="font-size: 1.25rem; color: var(--border); font-weight: 300; margin: 0 0.25rem;">|</span>
+          <span class="logo-text" style="font-size: 1.1rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Outfit';">PMB</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="nav-menu" :class="{ open: isMobileMenuOpen }">
+          <div class="nav-item">
+            <a href="index.html" class="nav-link">Beranda</a>
+          </div>
+          
+          <!-- Dropdown: Tentang UGJ -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 1 }" @click="toggleDropdown(1)">
+            <a href="javascript:void(0)" class="nav-link">
+              Tentang UGJ <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="akreditasi.html" class="dropdown-link">Akreditasi Prodi</a></li>
+              <li><a href="program-s1.html" class="dropdown-link">Program Sarjana (S1)</a></li>
+              <li><a href="program-s2.html" class="dropdown-link">Sekolah Pascasarjana (S2)</a></li>
+              <li><a href="https://rpl.ugj.ac.id" target="_blank" class="dropdown-link">RPL <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="https://international.ugj.ac.id/" target="_blank" class="dropdown-link">Program Internasional <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="fasilitas.html" class="dropdown-link">Fasilitas Kampus</a></li>
+            </ul>
+          </div>
+          
+          <!-- Dropdown: Informasi -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 2 }" @click="toggleDropdown(2)">
+            <a href="javascript:void(0)" class="nav-link">
+              Informasi <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="informasi-umum.html" class="dropdown-link">Informasi Umum</a></li>
+              <li><a href="ods.html" class="dropdown-link">Layanan ODS</a></li>
+              <li><a href="alur-pendaftaran.html" class="dropdown-link">Alur Pendaftaran</a></li>
+              <li><a href="beasiswa.html" class="dropdown-link">Program Beasiswa</a></li>
+              <li><a href="waspada-penipuan.html" class="dropdown-link">Waspada Penipuan</a></li>
+              <li><a href="faq.html" class="dropdown-link">FAQ</a></li>
+            </ul>
+          </div>
+          
+          <div class="nav-item">
+            <a href="beasiswa.html" class="nav-link">Beasiswa</a>
+          </div>
+          <div class="nav-item">
+            <a href="kontak.html" class="nav-link">Kontak</a>
+          </div>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="header-cta">
+          <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary">
+            Pendaftaran <i class="fa-solid fa-user-plus"></i>
+          </a>
+        </div>
+
+        <!-- Hamburger Icon -->
+        <button class="hamburger" :class="{ open: isMobileMenuOpen }" @click="toggleMobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Layanan One Day Service (ODS)</h2>
+          <p>Proses cepat pendaftaran, seleksi CBT, hingga pengumuman kelulusan dalam waktu 1 hari saja.</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 3rem auto; background: var(--white); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;"><i class="fa-solid fa-bolt"></i> Apa itu ODS UGJ?</h3>
+          <p style="margin-bottom: 2rem; line-height: 1.8;">
+            Layanan One Day Service (ODS) merupakan inovasi pelayanan penerimaan mahasiswa baru UGJ yang efisien. Calon mahasiswa cukup datang membawa berkas persyaratan ke Gedung Rektorat UGJ, melakukan input pendaftaran, melaksanakan ujian CBT di lokasi, dan menerima hasil kelulusan di hari yang sama.
+          </p>
+
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;"><i class="fa-solid fa-list-check"></i> Prosedur Layanan ODS:</h3>
+          <ul style="padding-left: 1.5rem; list-style-type: decimal; line-height: 1.8; margin-bottom: 2rem;">
+            <li>Calon mahasiswa datang ke ruang PMB UGJ (Gedung Rektorat Lantai 1) dengan membawa berkas asli.</li>
+            <li>Petugas membantu pengisian formulir pendaftaran digital.</li>
+            <li>Pembayaran biaya pendaftaran langsung dikonfirmasi di tempat.</li>
+            <li>Melaksanakan ujian seleksi CBT (Computer Based Test) di laboratorium komputer PMB UGJ.</li>
+            <li>Pengumuman nilai ujian keluar secara realtime dan surat keputusan kelulusan diterbitkan.</li>
+          </ul>
+
+          <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary"><i class="fa-solid fa-user-check"></i> Mulai Pendaftaran Online</a>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <h3>PMB UGJ</h3>
+          <p>
+            Portal Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon. Terakreditasi Unggul, membimbing mahasiswa menuju masa depan cemerlang.
+          </p>
+          <div class="social-links">
+            <a href="https://www.tiktok.com/@pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://www.instagram.com/pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Lokasi Kampus</h4>
+          <ul class="kampus-list">
+            <li class="kampus-item">
+              <a href="https://www.google.com/maps/place/Universitas+Swadaya+Gunung+Jati+(UGJ)" target="_blank">
+                <span>Kampus I (Utama)</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/Tc9mUY11dqJrRgTD8" target="_blank">
+                <span>Kampus II</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/kkEi7BNpS7Xpcx8z7" target="_blank">
+                <span>Kampus III</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/NNXtgsGQzN5T3x9Z8" target="_blank">
+                <span>Kampus IV</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Hubungi Kami</h4>
+          <p>
+            <span class="label">Alamat:</span><br>
+            Kantor PMB Gedung Rektorat Lt. 1 Kampus Utama UGJ, Jl. Pemuda No. 32, Cirebon, Jawa Barat 45132.
+          </p>
+          <div class="footer-contact-actions">
+            <a href="https://wa.me/6287820090101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center I (WhatsApp)
+            </a>
+            <a href="https://wa.me/628112180101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center II (WhatsApp)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Hak Cipta 2026 - Biro Pemasaran dan Promosi Universitas Swadaya Gunung Jati. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

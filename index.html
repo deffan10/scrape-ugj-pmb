@@ -3,71 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PMB UGJ - Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati</title>
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Portal Penerimaan Mahasiswa Baru (PMB) Universitas Swadaya Gunung Jati (UGJ) Cirebon. Daftar online sekarang untuk jalur PMDK, UTBK, Reguler, RPL, dan Pascasarjana.">
-  <meta name="keywords" content="PMB UGJ, Universitas Swadaya Gunung Jati, Pendaftaran UGJ, Kuliah Cirebon, Kampus Cirebon, Beasiswa UGJ">
-  <meta name="author" content="UGJ Cirebon">
-  
-  <!-- Favicon -->
+  <title>Home - PMB UGJ</title>
+  <meta name="description" content="Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon.">
   <link rel="icon" type="image/png" href="assets/logo-ugj.png">
-  
-  <!-- Tailwind/Vanilla CSS -->
   <link rel="stylesheet" href="style.css">
-  
-  <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Vue 3 CDN (Production Build) -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 </head>
-<body>
+<body id="page-index">
 
   <div id="app" v-cloak>
-    <!-- ==========================================================================
-         Header / Navigation
-         ========================================================================== -->
+    <!-- Header / Navigation -->
     <header class="header">
       <div class="container nav-wrapper">
-        <a href="#" class="logo-link">
-          <img :src="navigation.brandLogo" alt="UGJ Logo" class="logo-img" onerror="this.src='https://pmb.ugj.ac.id/wp-content/uploads/2024/06/cropped-Desain-tanpa-judul-4-1-scaled-235x78.png'">
-          <span class="logo-text">{{ navigation.brandName }}</span>
+        <a href="index.html" class="logo-link" style="display: flex; align-items: center; gap: 0.5rem;">
+          <img src="assets/logo-ugj.png" alt="UGJ Logo" class="logo-img">
+          <span style="font-size: 1.25rem; color: var(--border); font-weight: 300; margin: 0 0.25rem;">|</span>
+          <span class="logo-text" style="font-size: 1.1rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Outfit';">PMB</span>
         </a>
         
         <!-- Desktop Nav -->
         <nav class="nav-menu" :class="{ open: isMobileMenuOpen }">
-          <div v-for="(link, index) in navigation.links" :key="index" class="nav-item" 
-               :class="{ active: activeMenuDropdown === index }"
-               @click="link.submenu ? toggleDropdown(index) : null">
-            
-            <!-- Standard Link -->
-            <a v-if="!link.submenu" :href="link.url" class="nav-link">
-              {{ link.name }}
+          <div class="nav-item">
+            <a href="index.html" class="nav-link">Beranda</a>
+          </div>
+          
+          <!-- Dropdown: Tentang UGJ -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 1 }" @click="toggleDropdown(1)">
+            <a href="javascript:void(0)" class="nav-link">
+              Tentang UGJ <i class="fa-solid fa-chevron-down caret"></i>
             </a>
-            
-            <!-- Link with Submenu Dropdown -->
-            <a v-else href="javascript:void(0)" class="nav-link">
-              {{ link.name }} <i class="fa-solid fa-chevron-down caret"></i>
-            </a>
-            
-            <!-- Dropdown submenu -->
-            <ul v-if="link.submenu" class="dropdown-menu">
-              <li v-for="(sublink, subidx) in link.submenu" :key="subidx">
-                <a :href="sublink.url" class="dropdown-link">{{ sublink.name }}</a>
-              </li>
+            <ul class="dropdown-menu">
+              <li><a href="akreditasi.html" class="dropdown-link">Akreditasi Prodi</a></li>
+              <li><a href="program-s1.html" class="dropdown-link">Program Sarjana (S1)</a></li>
+              <li><a href="program-s2.html" class="dropdown-link">Sekolah Pascasarjana (S2)</a></li>
+              <li><a href="https://rpl.ugj.ac.id" target="_blank" class="dropdown-link">RPL <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="https://international.ugj.ac.id/" target="_blank" class="dropdown-link">Program Internasional <i class="fa-solid fa-external-link" style="font-size:0.75rem;"></i></a></li>
+              <li><a href="fasilitas.html" class="dropdown-link">Fasilitas Kampus</a></li>
             </ul>
           </div>
-          <!-- Mobile CTA -->
-          <a :href="navigation.cta.url" class="btn btn-primary" style="margin-top: 1rem; width: 100%; display: none;" id="mobile-cta-btn">
-            {{ navigation.cta.name }} <i class="fa-solid fa-user-plus"></i>
-          </a>
+          
+          <!-- Dropdown: Informasi -->
+          <div class="nav-item" :class="{ active: activeMenuDropdown === 2 }" @click="toggleDropdown(2)">
+            <a href="javascript:void(0)" class="nav-link">
+              Informasi <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="informasi-umum.html" class="dropdown-link">Informasi Umum</a></li>
+              <li><a href="ods.html" class="dropdown-link">Layanan ODS</a></li>
+              <li><a href="alur-pendaftaran.html" class="dropdown-link">Alur Pendaftaran</a></li>
+              <li><a href="beasiswa.html" class="dropdown-link">Program Beasiswa</a></li>
+              <li><a href="waspada-penipuan.html" class="dropdown-link">Waspada Penipuan</a></li>
+              <li><a href="faq.html" class="dropdown-link">FAQ</a></li>
+            </ul>
+          </div>
+          
+          <div class="nav-item">
+            <a href="beasiswa.html" class="nav-link">Beasiswa</a>
+          </div>
+          <div class="nav-item">
+            <a href="kontak.html" class="nav-link">Kontak</a>
+          </div>
         </nav>
 
-        <!-- CTA Button Desktop -->
+        <!-- CTA Button -->
         <div class="header-cta">
-          <a :href="navigation.cta.url" class="btn btn-primary">
-            {{ navigation.cta.name }} <i class="fa-solid fa-user-plus"></i>
+          <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary">
+            Pendaftaran <i class="fa-solid fa-user-plus"></i>
           </a>
         </div>
 
@@ -80,9 +82,10 @@
       </div>
     </header>
 
-    <!-- ==========================================================================
-         Hero Section
-         ========================================================================== -->
+    <!-- Main Content -->
+    <main>
+      
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -92,16 +95,16 @@
             Raih impian masa depan Anda di Universitas Swadaya Gunung Jati. Kampus terbaik dengan akreditasi UNGGUL, menyediakan program beasiswa melimpah, dan fasilitas belajar modern.
           </p>
           <div class="hero-ctas">
-            <a :href="navigation.cta.url" class="btn btn-primary btn-lg">
+            <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary btn-lg">
               Daftar Online <i class="fa-solid fa-arrow-right-to-bracket"></i>
             </a>
-            <a href="https://pmb.ugj.ac.id/unduh-brosur-dan-katalog/" class="btn btn-secondary btn-lg">
+            <a href="alur-pendaftaran.html" class="btn btn-secondary btn-lg">
               Unduh Brosur <i class="fa-solid fa-download"></i>
             </a>
           </div>
         </div>
         <div class="hero-image-wrapper">
-          <img src="https://pmb.ugj.ac.id/wp-content/uploads/2026/07/FEED-PMB-26-27-2-8-scaled.png" alt="PMB UGJ Banner" class="hero-image">
+          <img src="assets/banner.png" alt="PMB UGJ Banner" class="hero-image">
           <div class="hero-badge-float">
             <div class="icon">🏆</div>
             <div>
@@ -113,9 +116,7 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         Jalur Pendaftaran Section
-         ========================================================================== -->
+    <!-- Jalur Pendaftaran Section -->
     <section class="section pathways-section" id="jalur">
       <div class="container">
         <div class="section-title">
@@ -144,16 +145,14 @@
             <span class="badge badge-secondary">{{ path.badge }}</span>
           </div>
           <p class="panel-desc">{{ path.longDesc }}</p>
-          <a :href="navigation.cta.url" class="btn btn-primary">
+          <a href="https://register.ugj.ac.id/" target="_blank" class="btn btn-primary">
             Daftar Lewat Jalur Ini <i class="fa-solid fa-chevron-right"></i>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         Alur Pendaftaran Section
-         ========================================================================== -->
+    <!-- Alur Pendaftaran Section -->
     <section class="section timeline-section">
       <div class="container">
         <div class="section-title">
@@ -171,9 +170,7 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         Beasiswa Section
-         ========================================================================== -->
+    <!-- Beasiswa Section -->
     <section class="section scholarship-section" id="beasiswa">
       <div class="container">
         <div class="section-title">
@@ -189,16 +186,14 @@
         </div>
 
         <div style="text-align: center; margin-top: 3.5rem;">
-          <a href="https://pmb.ugj.ac.id/beasiswa-ugj/" class="btn btn-secondary">
+          <a href="beasiswa.html" class="btn btn-secondary">
             Lihat Detail Persyaratan Beasiswa <i class="fa-solid fa-external-link"></i>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         FAQ Section
-         ========================================================================== -->
+    <!-- FAQ Section -->
     <section class="section faq-section" id="faq">
       <div class="container">
         <div class="section-title">
@@ -225,12 +220,11 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         Footer & Contacts
-         ========================================================================== -->
+    </main>
+
+    <!-- Footer -->
     <footer class="footer">
       <div class="container footer-top">
-        <!-- Brand / About Column -->
         <div class="footer-brand">
           <h3>PMB UGJ</h3>
           <p>
@@ -246,7 +240,6 @@
           </div>
         </div>
 
-        <!-- Campus Locations Column -->
         <div>
           <h4 class="footer-title">Lokasi Kampus</h4>
           <ul class="kampus-list">
@@ -273,7 +266,6 @@
           </ul>
         </div>
 
-        <!-- Contact Column -->
         <div class="footer-contact">
           <h4 class="footer-title">Hubungi Kami</h4>
           <p>
@@ -291,15 +283,12 @@
         </div>
       </div>
 
-      <!-- Copyright -->
       <div class="footer-bottom">
         <p>&copy; Hak Cipta 2026 - Biro Pemasaran dan Promosi Universitas Swadaya Gunung Jati. All Rights Reserved.</p>
       </div>
     </footer>
-
   </div>
 
-  <!-- Custom App Script -->
   <script src="app.js"></script>
 </body>
 </html>

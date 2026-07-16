@@ -1,3 +1,5 @@
 pmb_home_scraped.html
 *.log
 .DS_Store
+scraped_data/
+parsed_data/
