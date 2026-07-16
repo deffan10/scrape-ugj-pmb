@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMB UGJ - Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portal Penerimaan Mahasiswa Baru (PMB) Universitas Swadaya Gunung Jati (UGJ) Cirebon. Daftar online sekarang untuk jalur PMDK, UTBK, Reguler, RPL, dan Pascasarjana.">
+  <meta name="keywords" content="PMB UGJ, Universitas Swadaya Gunung Jati, Pendaftaran UGJ, Kuliah Cirebon, Kampus Cirebon, Beasiswa UGJ">
+  <meta name="author" content="UGJ Cirebon">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo-ugj.png">
+  
+  <!-- Tailwind/Vanilla CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Vue 3 CDN (Production Build) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+
+  <div id="app" v-cloak>
+    <!-- ==========================================================================
+         Header / Navigation
+         ========================================================================== -->
+    <header class="header">
+      <div class="container nav-wrapper">
+        <a href="#" class="logo-link">
+          <img :src="navigation.brandLogo" alt="UGJ Logo" class="logo-img" onerror="this.src='https://pmb.ugj.ac.id/wp-content/uploads/2024/06/cropped-Desain-tanpa-judul-4-1-scaled-235x78.png'">
+          <span class="logo-text">{{ navigation.brandName }}</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="nav-menu" :class="{ open: isMobileMenuOpen }">
+          <div v-for="(link, index) in navigation.links" :key="index" class="nav-item" 
+               :class="{ active: activeMenuDropdown === index }"
+               @click="link.submenu ? toggleDropdown(index) : null">
+            
+            <!-- Standard Link -->
+            <a v-if="!link.submenu" :href="link.url" class="nav-link">
+              {{ link.name }}
+            </a>
+            
+            <!-- Link with Submenu Dropdown -->
+            <a v-else href="javascript:void(0)" class="nav-link">
+              {{ link.name }} <i class="fa-solid fa-chevron-down caret"></i>
+            </a>
+            
+            <!-- Dropdown submenu -->
+            <ul v-if="link.submenu" class="dropdown-menu">
+              <li v-for="(sublink, subidx) in link.submenu" :key="subidx">
+                <a :href="sublink.url" class="dropdown-link">{{ sublink.name }}</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Mobile CTA -->
+          <a :href="navigation.cta.url" class="btn btn-primary" style="margin-top: 1rem; width: 100%; display: none;" id="mobile-cta-btn">
+            {{ navigation.cta.name }} <i class="fa-solid fa-user-plus"></i>
+          </a>
+        </nav>
+
+        <!-- CTA Button Desktop -->
+        <div class="header-cta">
+          <a :href="navigation.cta.url" class="btn btn-primary">
+            {{ navigation.cta.name }} <i class="fa-solid fa-user-plus"></i>
+          </a>
+        </div>
+
+        <!-- Hamburger Icon -->
+        <button class="hamburger" :class="{ open: isMobileMenuOpen }" @click="toggleMobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge badge-secondary" style="margin-bottom: 1rem;">PMB UGJ TA 2026/2027</span>
+          <h1>Kuliah Cepat, Karier Hebat Bersama <span>UGJ Cirebon</span></h1>
+          <p>
+            Raih impian masa depan Anda di Universitas Swadaya Gunung Jati. Kampus terbaik dengan akreditasi UNGGUL, menyediakan program beasiswa melimpah, dan fasilitas belajar modern.
+          </p>
+          <div class="hero-ctas">
+            <a :href="navigation.cta.url" class="btn btn-primary btn-lg">
+              Daftar Online <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </a>
+            <a href="https://pmb.ugj.ac.id/unduh-brosur-dan-katalog/" class="btn btn-secondary btn-lg">
+              Unduh Brosur <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper">
+          <img src="https://pmb.ugj.ac.id/wp-content/uploads/2026/07/FEED-PMB-26-27-2-8-scaled.png" alt="PMB UGJ Banner" class="hero-image">
+          <div class="hero-badge-float">
+            <div class="icon">🏆</div>
+            <div>
+              <div class="title">Akreditasi Unggul</div>
+              <div class="desc">PT Terbaik di Cirebon Raya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Jalur Pendaftaran Section
+         ========================================================================== -->
+    <section class="section pathways-section" id="jalur">
+      <div class="container">
+        <div class="section-title">
+          <h2>Jalur Pendaftaran</h2>
+          <p>Pilih jalur masuk yang paling sesuai dengan kualifikasi akademik dan minat pendaftaran Anda.</p>
+        </div>
+
+        <!-- Pathway Tabs Grid -->
+        <div class="pathways-tabs">
+          <div v-for="path in pathways" :key="path.id" 
+               class="pathway-tab" 
+               :class="{ active: activePathId === path.id }"
+               @click="selectPath(path.id)">
+            <span class="icon">{{ path.icon }}</span>
+            <span class="title">{{ path.title }}</span>
+          </div>
+        </div>
+
+        <!-- Pathway Detail Panel -->
+        <div class="pathway-panel" v-for="path in pathways" :key="'panel-' + path.id" v-show="activePathId === path.id">
+          <div class="panel-header">
+            <div class="panel-title-wrapper">
+              <span class="panel-icon">{{ path.icon }}</span>
+              <h3 class="panel-title">{{ path.title }}</h3>
+            </div>
+            <span class="badge badge-secondary">{{ path.badge }}</span>
+          </div>
+          <p class="panel-desc">{{ path.longDesc }}</p>
+          <a :href="navigation.cta.url" class="btn btn-primary">
+            Daftar Lewat Jalur Ini <i class="fa-solid fa-chevron-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Alur Pendaftaran Section
+         ========================================================================== -->
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Alur Pendaftaran Online</h2>
+          <p>Langkah mudah mendaftar kuliah di UGJ dari mana saja tanpa harus ribet.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div v-for="step in steps" :key="step.step" class="step-card">
+            <div class="step-num">{{ step.step }}</div>
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-desc">{{ step.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Beasiswa Section
+         ========================================================================== -->
+    <section class="section scholarship-section" id="beasiswa">
+      <div class="container">
+        <div class="section-title">
+          <h2>Program Beasiswa UGJ</h2>
+          <p>Kami berkomitmen mendukung pendidikan berkualitas untuk semua kalangan melalui berbagai opsi bantuan biaya kuliah.</p>
+        </div>
+
+        <div class="scholarships-grid">
+          <div v-for="(sc, index) in scholarships" :key="index" class="scholarship-card">
+            <h3 class="scholarship-title">{{ sc.title }}</h3>
+            <p class="scholarship-desc">{{ sc.desc }}</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3.5rem;">
+          <a href="https://pmb.ugj.ac.id/beasiswa-ugj/" class="btn btn-secondary">
+            Lihat Detail Persyaratan Beasiswa <i class="fa-solid fa-external-link"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FAQ Section
+         ========================================================================== -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Tanya Jawab (FAQ)</h2>
+          <p>Punya pertanyaan? Cek jawaban atas pertanyaan yang paling sering diajukan di bawah ini.</p>
+        </div>
+
+        <div class="faq-wrapper">
+          <div v-for="(faq, index) in faqs" :key="index" 
+               class="faq-item" 
+               :class="{ active: faq.isOpen }"
+               @click="toggleFaq(index)">
+            <div class="faq-header">
+              <span class="faq-question">{{ faq.question }}</span>
+              <span class="faq-caret"><i class="fa-solid fa-chevron-down"></i></span>
+            </div>
+            <div class="faq-answer-wrapper">
+              <div class="faq-answer">
+                {{ faq.answer }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Footer & Contacts
+         ========================================================================== -->
+    <footer class="footer">
+      <div class="container footer-top">
+        <!-- Brand / About Column -->
+        <div class="footer-brand">
+          <h3>PMB UGJ</h3>
+          <p>
+            Portal Informasi Penerimaan Mahasiswa Baru Universitas Swadaya Gunung Jati (UGJ) Cirebon. Terakreditasi Unggul, membimbing mahasiswa menuju masa depan cemerlang.
+          </p>
+          <div class="social-links">
+            <a href="https://www.tiktok.com/@pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://www.instagram.com/pmb.ugj" target="_blank" class="social-btn">
+              <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Campus Locations Column -->
+        <div>
+          <h4 class="footer-title">Lokasi Kampus</h4>
+          <ul class="kampus-list">
+            <li class="kampus-item">
+              <a href="https://www.google.com/maps/place/Universitas+Swadaya+Gunung+Jati+(UGJ)" target="_blank">
+                <span>Kampus I (Utama)</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/Tc9mUY11dqJrRgTD8" target="_blank">
+                <span>Kampus II</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/kkEi7BNpS7Xpcx8z7" target="_blank">
+                <span>Kampus III</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+            <li class="kampus-item">
+              <a href="https://maps.app.goo.gl/NNXtgsGQzN5T3x9Z8" target="_blank">
+                <span>Kampus IV</span> <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer-contact">
+          <h4 class="footer-title">Hubungi Kami</h4>
+          <p>
+            <span class="label">Alamat:</span><br>
+            Kantor PMB Gedung Rektorat Lt. 1 Kampus Utama UGJ, Jl. Pemuda No. 32, Cirebon, Jawa Barat 45132.
+          </p>
+          <div class="footer-contact-actions">
+            <a href="https://wa.me/6287820090101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center I (WhatsApp)
+            </a>
+            <a href="https://wa.me/628112180101" target="_blank" class="btn btn-gold btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> Call Center II (WhatsApp)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>&copy; Hak Cipta 2026 - Biro Pemasaran dan Promosi Universitas Swadaya Gunung Jati. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Custom App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
